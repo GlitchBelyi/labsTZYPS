@@ -25,8 +25,14 @@
 Порівнявши звіти по класах, виявлено, що різниця виникла в класі **`EnrollmentValidatorBl70Bl80Test$CanEnroll`**: 
 - У Спринті 4 (за `surefire-summary.md`): `Tests run: 9`.
 - У поточному прогоні v1 (за логом): `Tests run: 8`.
-Різниця в 1 прогін пов'язана з параметризацією цього тесту (один із тестових рядків було змінено або об'єднано під час підготовки до Спринту 5). На загальну картину регресії це не впливає, оскільки загальна кількість падінь (43 F + 1 E) повністю збігається.
+Різниця в 1 прогін пов'язана з параметризацією цього тесту (один із тестових рядків було змінено або об'єднано під час підготовки до Спринту 5). На загальну картину регресії це не впливає, оскільки загальна кількість падінь (43 F + 1 E) повністю збігається. (Відповідну примітку додано і в `surefire-summary.md`).
 
-### Примітка щодо UI-тестів (WebDriver)
-Під час регресійного прогону Спринту 5 11 UI-тестів (WebDriver) отримали статус Blocked. 
-Причина: на локальному середовищі виконавця (macOS, Chrome 158.0.8127.89) виникла несумісність із бібліотекою Selenium 4.21.0 (WARNING: Unable to find CDP implementation matching 158), що призвело до TimeoutException при спробі знайти елементи на сторінці demo. Тести не впали через дефекти продукту, а через обмеження тестового середовища.
+## Результати UI-тестів (WebDriver)
+Під час регресійного прогону Спринту 5 на локальному середовищі виконавця (macOS, Chrome 158.0.8127.89) виникла несумісність із бібліотекою Selenium 4.21.0 (WARNING: Unable to find CDP implementation matching 158). Це призвело до TimeoutException і початкового статусу `Blocked` для 11 тестів.
+
+Завдяки повторному запуску на іншому середовищі (Windows 11, JDK 21, Chrome 158) виконавцем Чупай 01.12.2026, отримано фактичні результати:
+- **Passed (8):** `CoursesUiTest` (2), `LoginForgotPasswordUiTest`, `LoginFormUiTest.loginFormHasExpectedElements`, `LoginTitleUiTest`, `NavigationUiTest` (3).
+- **Failed (3):** 
+  - `LoginFormUiTest.loginFormTextsMatchSrs` (Issue #2).
+  - `LoginNegativeUiTest.wrongPasswordStaysOnLoginPage` (Issue #3).
+  - `LoginUiTest.studentLoginOpensDashboard` (ERROR: TimeoutException, визнано нестабільністю тесту, оскільки ручний вхід працює).
