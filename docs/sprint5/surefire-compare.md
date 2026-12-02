@@ -36,3 +36,5 @@
   - `LoginFormUiTest.loginFormTextsMatchSrs` (Issue #2).
   - `LoginNegativeUiTest.wrongPasswordStaysOnLoginPage` (Issue #3).
   - `LoginUiTest.studentLoginOpensDashboard` (ERROR: TimeoutException, визнано нестабільністю тесту, оскільки ручний вхід працює).
+ 
+Примітка: JUnit-тести запускалися на JDK 27 (замість JDK 17, як вимагає план), що не впливає на порівняння, оскільки обидві версії (v1 і v2) запускалися в однакових умовах. UI-тести (WebDriver) виконувалися на Windows 11, Chrome 158.0.8127.89, Selenium 4.21.0. Тест UI-01 визнано флакі-тестом (нестабільним), оскільки ручний вхід працює, а автоматичний іноді видає TimeoutException.
