@@ -3,7 +3,10 @@
 Дисципліна «Технології забезпечення якості програмних засобів», командний формат.
 
 Продукт: П6 «ЕдуПортал» — система дистанційного навчання, LMS (slug `eduportal`). Demo-застосунок: https://sandbox.moodledemo.net (Moodle Sandbox, скидається щогодини).
-Посилання на Досьє якості (папка команди): [docs/sprint5](./docs/sprint5/)
+
+**Трекер дефектів:** https://github.com/GlitchBelyi/labsTZYPS/issues
+
+**Папка з артефактами Спринту 5:** [docs/sprint5](./docs/sprint5/)
 
 ## Склад команди і ролі у спринтах 4–5
 
@@ -17,27 +20,33 @@
 
 ## Вимоги до середовища
 
-- JDK 17 (Temurin), Maven 3.9, Chrome (драйвер встановлює Selenium Manager)
+- JDK 17 (Temurin) для компіляції проєкту (згідно з `pom.xml`), Maven 3.9, Chrome (драйвер встановлює Selenium Manager). *(Примітка: UI-тести у Спринті 5 фактично виконувалися на JDK 21.)*
 - JUnit 5 (Jupiter 5.10.2), Selenium 4 (selenium-java 4.21.0) — підтягуються з `qa-eduportal/pom.xml`
 
 ## Як зібрати і запустити
+
+```bash
 git clone https://github.com/GlitchBelyi/labsTZYPS.git
 cd labsTZYPS/qa-eduportal
-mvn test # юніт-тести (UI-тести за замовчуванням виключені)
-mvn test -DexcludedGroups=none # усі тести, разом із WebDriver-сценаріями
-mvn test -DexcludedGroups=none -Dtest='*UiTest' # лише WebDriver-сценарії
+mvn test                                          # юніт-тести (UI-тести за замовчуванням виключені)
+mvn test -DexcludedGroups=none                    # усі тести, разом із WebDriver-сценаріями
+mvn test -DexcludedGroups=none -Dtest='*UiTest'   # лише WebDriver-сценарії
+```
 
 Звіти Surefire: `qa-eduportal/target/surefire-reports/`. Збережені звіти спринта 5: `docs/sprint5/surefire-v1/` і `docs/sprint5/surefire-v2/`, порівняння — `docs/sprint5/surefire-compare.md`.
 
 ## Структура
-qa-eduportal/src/main/java/ua/kpi/tzyapz/eduportal/ модуль бізнес-логіки (v1 або v2)
-qa-eduportal/src/test/java/ua/kpi/tzyapz/eduportal/ юніт-тести JUnit 5: <Клас>Test.java
-qa-eduportal/src/test/java/ua/kpi/tzyapz/eduportal/ui/ WebDriver-сценарії: <Сценарій>UiTest.java
-qa-eduportal/selenium-ide/ записи Selenium IDE (.side) та експорт
-qa-eduportal/docs/ матриця покриття BL, UI-сценарії
-docs/sprint5/ артефакти спринта 5 (план і журнал регресії,
-матриця простежуваності, розділ 8 звіту)
-.github/ISSUE_TEMPLATE/ шаблон звіту про дефект
+
+```text
+qa-eduportal/src/main/java/ua/kpi/tzyapz/eduportal/      модуль бізнес-логіки (v1 або v2)
+qa-eduportal/src/test/java/ua/kpi/tzyapz/eduportal/      юніт-тести JUnit 5: <Клас>Test.java
+qa-eduportal/src/test/java/ua/kpi/tzyapz/eduportal/ui/   WebDriver-сценарії: <Сценарій>UiTest.java
+qa-eduportal/selenium-ide/                               записи Selenium IDE (.side) та експорт
+qa-eduportal/docs/                                       матриця покриття BL, UI-сценарії
+docs/sprint5/                                            артефакти спринта 5 (план і журнал регресії,
+                                                         матриця простежуваності, розділ 8 звіту)
+.github/ISSUE_TEMPLATE/                                  шаблон звіту про дефект
+```
 
 ## Що покрито
 
@@ -57,18 +66,20 @@ docs/sprint5/ артефакти спринта 5 (план і журнал ре
 
 ## Версії
 
-- v1 — спринт 4: тег `v1-sprint4`. Результат `mvn test` (Surefire): 146 тестів, 43 Failures, 1 Error.
-- v2 — спринт 5: поточний код у гілці `main`. Результат `mvn test`: 146 тестів, 23 Failures, 1 Error; WebDriver (11 сценаріїв): 8 Passed, 3 Failed. Журнал регресії — `docs/sprint5/regression-log.xlsx` (115 рядків: 49 ручних кейсів, 55 JUnit, 11 WebDriver), pass rate v2 — 72,8 %.
-- Висновок за планом регресії (`docs/sprint5/regression-plan.md`): no-go (не виконано К3 і К4).
+- **v1** — спринт 4: тег `v1-sprint4_on_publish`. Результат `mvn test` (Surefire): 146 тестів, 43 Failures, 1 Error.
+- **v2** — спринт 5: поточний код у гілці `main`. Результат `mvn test`: 146 тестів, 23 Failures, 1 Error; WebDriver (11 сценаріїв): 8 Passed, 3 Failed. Журнал регресії — `docs/sprint5/regression-log.xlsx` (115 рядків: 49 ручних кейсів, 55 JUnit, 11 WebDriver), pass rate v2 — 72,8 %.
+
+Висновок за планом регресії (`docs/sprint5/regression-plan.md`): **no-go** (не виконано К3 і К4).
 
 ## Peer-review
 
 Форма peer-review (оцінка внеску, вчасності, якості та комунікації за шкалою 1–5; себе не оцінюють):
-1. Прізвище та ім'я того, кого оцінюють: __________
-2. Внесок у спільну роботу (1–5): __________
-3. Вчасність виконання задач (1–5): __________
-4. Якість виконаної роботи (1–5): __________
-5. Комунікація та командна робота (1–5): __________
-6. Коментар / побажання: __________
+
+- Прізвище та ім'я того, кого оцінюють: __________
+- Внесок у спільну роботу (1–5): __________
+- Вчасність виконання задач (1–5): __________
+- Якість виконаної роботи (1–5): __________
+- Комунікація та командна робота (1–5): __________
+- Коментар / побажання: __________
 
 *Примітка: заповнені форми збираються анонімно та передаються викладачу.*
